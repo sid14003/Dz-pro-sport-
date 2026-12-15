@@ -1,0 +1,6 @@
+{
+  "name": "DZ PRO SPORT",
+  "description": "DZ PRO SPORT — التطبيق الرياضي الاحترافي الشامل لمتابعة الأخبار، نتائج المباريات، جداول الترتيب، الكؤوس، والبطولات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

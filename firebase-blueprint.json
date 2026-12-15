@@ -1,0 +1,527 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile information without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "registrationNumber": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 24576 },
+        "favoriteTeamId": { "type": "string", "maxLength": 128 },
+        "favoriteTeamIds": { "type": "array" },
+        "favoriteNodeIds": { "type": "array" },
+        "favoriteAthleteIds": { "type": "array" },
+        "badge": { "type": "string", "maxLength": 40 },
+        "isBanned": { "type": "boolean" },
+        "bannedUntil": { "type": "string", "maxLength": 64 },
+        "banReasonAr": { "type": "string", "maxLength": 240 },
+        "country": { "type": "string", "maxLength": 60 },
+        "wilaya": { "type": "string", "maxLength": 60 },
+        "scorePoints": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "isBanned"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user PII restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "birthYear": { "type": "number" },
+        "country": { "type": "string", "maxLength": 60 },
+        "wilaya": { "type": "string", "maxLength": 60 },
+        "pinHint": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "createdAt", "updatedAt"]
+    },
+    "WorkspaceDoc": {
+      "title": "WorkspaceDoc",
+      "description": "Structured public sports catalog document (competitions, teams, matches, brackets, athletes, banners, settings).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Sports news post or compact promo announcement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "titleLatin": { "type": "string", "maxLength": 240 },
+        "bodyAr": { "type": "string", "maxLength": 8000 },
+        "bodyLatin": { "type": "string", "maxLength": 8000 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "isAdPost": { "type": "boolean" },
+        "adLink": { "type": "string", "maxLength": 1024 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "repostsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "isPinned": { "type": "boolean" },
+        "pinnedAt": { "type": "string", "format": "date-time" },
+        "commentsLocked": { "type": "boolean" }
+      },
+      "required": ["id", "titleAr", "authorName", "likesCount", "commentsCount", "createdAt"]
+    },
+    "NewsComment": {
+      "title": "NewsComment",
+      "description": "User comment or reply under a news article with likes/dislikes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 24576 },
+        "authorBadge": { "type": "string", "maxLength": 40 },
+        "authorFavoriteLogo": { "type": "string", "maxLength": 4096 },
+        "isAdminAuthor": { "type": "boolean" },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "likesCount": { "type": "number" },
+        "dislikesCount": { "type": "number" },
+        "likedByIds": { "type": "array" },
+        "dislikedByIds": { "type": "array" },
+        "likedByAuthor": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "text", "createdAt"]
+    },
+    "NewsLike": {
+      "title": "NewsLike",
+      "description": "User like reaction record on a news article.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Broadcast or favorite-team match notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["all", "team"] },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "titleLatin": { "type": "string", "maxLength": 160 },
+        "messageAr": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "messageLatin": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetType", "titleAr", "messageAr", "createdAt"]
+    },
+    "EditorAccess": {
+      "title": "EditorAccess",
+      "description": "Sub-editor permission record managed by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "accessCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "permission": {
+          "type": "string",
+          "enum": [
+            "news",
+            "results",
+            "both",
+            "standings",
+            "competitions",
+            "moderation",
+            "sponsors",
+            "import",
+            "export",
+            "ai_use",
+            "settings",
+            "backups",
+            "all"
+          ]
+        },
+        "permissions": { "type": "array" },
+        "customRoleId": { "type": "string", "maxLength": 128 },
+        "allowedAiProviders": { "type": "array" },
+        "dailyAiLimit": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "accessCode", "permission", "active", "createdAt"]
+    },
+    "CustomRoleTemplate": {
+      "title": "CustomRoleTemplate",
+      "description": "Reusable RBAC permission template created by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameLatin": { "type": "string", "maxLength": 80 },
+        "descriptionAr": { "type": "string", "maxLength": 300 },
+        "permissions": { "type": "array" },
+        "allowedAiProviders": { "type": "array" },
+        "dailyAiLimit": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameAr", "permissions", "createdAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Administrative and editorial audit trail record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "editor", "system"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "detailsAr": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorName", "role", "action", "detailsAr", "createdAt"]
+    },
+    "CatalogBackupSnapshot": {
+      "title": "CatalogBackupSnapshot",
+      "description": "Point-in-time sports catalog snapshot for safe rollback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "labelAr": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "counts": { "type": "object" },
+        "categories": { "type": "array" },
+        "teams": { "type": "array" },
+        "matches": { "type": "array" },
+        "topScorers": { "type": "array" },
+        "athletes": { "type": "array" }
+      },
+      "required": ["id", "labelAr", "createdBy", "createdAt", "counts", "categories", "teams", "matches"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin UID membership.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Aggregated visit and session duration record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "country": { "type": "string", "maxLength": 60 },
+        "wilaya": { "type": "string", "maxLength": 60 },
+        "hour": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "isGuest": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hour", "durationSeconds", "isGuest", "createdAt"]
+    },
+    "MatchPrediction": {
+      "title": "MatchPrediction",
+      "description": "Free pre-match prediction submitted by a verified user for outcome and goals over.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "outcome": { "type": "string", "enum": ["home", "draw", "away"] },
+        "overGoals": { "type": "number" },
+        "homeOverGoals": { "type": "number" },
+        "awayOverGoals": { "type": "number" },
+        "awardedPoints": { "type": "number" },
+        "settled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "matchId", "createdAt", "updatedAt"]
+    },
+    "ChatGroup": {
+      "title": "ChatGroup",
+      "description": "Supporters communication group linked to a favorite team.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sportType": { "type": "string", "maxLength": 48 },
+        "groupType": { "type": "string", "enum": ["team", "national", "tournament", "admin_official"] },
+        "privacyLevel": { "type": "string", "enum": ["open", "private"] },
+        "createdByAdmin": { "type": "boolean" },
+        "founderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "founderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "founderLastActiveAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "suspended", "locked"] },
+        "memberCount": { "type": "number" },
+        "messageCount": { "type": "number" },
+        "inviteCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastTeamInviteAt": { "type": "string", "format": "date-time" },
+        "pinnedAnnouncementTitle": { "type": "string", "maxLength": 120 },
+        "pinnedAnnouncementText": { "type": "string", "maxLength": 600 },
+        "pinnedAnnouncementActive": { "type": "boolean" },
+        "pendingTransferToUid": { "type": "string", "maxLength": 128 },
+        "pendingTransferToName": { "type": "string", "maxLength": 80 },
+        "pendingTransferCandidateIndex": { "type": "number" },
+        "pendingTransferDeclinedUids": { "type": "array" },
+        "pendingTransferOfferedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "teamId", "founderId", "founderName", "founderLastActiveAt", "status", "memberCount", "messageCount", "inviteCode", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatGroupMember": {
+      "title": "ChatGroupMember",
+      "description": "Membership record inside a supporter chat group.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 24576 },
+        "favoriteTeamId": { "type": "string", "maxLength": 128 },
+        "badge": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["founder", "moderator", "member"] },
+        "status": { "type": "string", "enum": ["active", "muted", "kicked", "banned"] },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "role", "status", "joinedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Text/emoji or internal GIF message in general chat or private group chat (no links, images, or videos).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 24576 },
+        "authorTeamLogo": { "type": "string", "maxLength": 4096 },
+        "authorBadge": { "type": "string", "maxLength": 40 },
+        "isAdminAuthor": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["text", "gif", "ad", "system"] },
+        "text": { "type": "string", "maxLength": 1000 },
+        "gifId": { "type": "string", "maxLength": 64 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToAuthor": { "type": "string", "maxLength": 80 },
+        "replyToText": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "authorId", "authorName", "type", "createdAt"]
+    },
+    "ChatGroupInvitation": {
+      "title": "ChatGroupInvitation",
+      "description": "Weekly favorite-team or direct in-app group chat invitation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "invitedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "invitedByName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["team", "user"] },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "weekKey": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "groupName", "teamId", "invitedByUid", "invitedByName", "targetType", "createdAt"]
+    },
+    "ChatInviteResponse": {
+      "title": "ChatInviteResponse",
+      "description": "Per-user accepted or declined record for group invitations so future notifications are suppressed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "decision": { "type": "string", "enum": ["accepted", "declined"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "groupId", "decision", "updatedAt"]
+    },
+    "ChatUserAlert": {
+      "title": "ChatUserAlert",
+      "description": "Personal alert for a user (inactivity group deletion notice, leadership transfer offer, kick notice).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["group_deleted_inactivity", "founder_transfer_offer", "kicked"] },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "messageAr": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "messageLatin": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "type", "groupId", "groupName", "messageAr", "messageLatin", "read", "createdAt"]
+    },
+    "ChatAnnouncement": {
+      "title": "ChatAnnouncement",
+      "description": "Admin-pinned announcement frame for general chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "text": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "text", "active", "updatedAt"]
+    },
+    "ChatMeta": {
+      "title": "ChatMeta",
+      "description": "Message count tracking for general chat 1000-message rolling retention.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "messageCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "messageCount", "updatedAt"]
+    },
+    "AppInstall": {
+      "title": "AppInstall",
+      "description": "Mobile/PWA installation device telemetry record for guests and registered users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["android", "ios", "other"] },
+        "isMobile": { "type": "boolean" },
+        "mode": { "type": "string", "enum": ["standalone", "appinstalled"] },
+        "isGuest": { "type": "boolean" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "country": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "platform", "isMobile", "mode", "isGuest", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin authorization registry."
+    },
+    "/editors/{editorId}": {
+      "schema": { "$ref": "#/entities/EditorAccess" },
+      "description": "Sub-editor roles and access codes."
+    },
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public user display data, favorite teams, and badges."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII isolated to owner and admin."
+    },
+    "/sports_data/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceDoc" },
+      "description": "Public sports catalog, competitions, teams, matches, brackets, athletes, banners, and public settings."
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Published sports news articles and small ad posts."
+    },
+    "/news/{newsId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/NewsComment" },
+      "description": "User comments on news articles."
+    },
+    "/news/{newsId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/NewsLike" },
+      "description": "User likes on news articles."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Broadcast and favorite-team notifications."
+    },
+    "/analytics/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Anonymous visit & peak hour analytics events."
+    },
+    "/predictions/{predId}": {
+      "schema": { "$ref": "#/entities/MatchPrediction" },
+      "description": "Pre-match free predictions for Kings of Predictions leaderboard."
+    },
+    "/general_chat/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Public supporters general chat messages (1000-message rolling retention, no links/media)."
+    },
+    "/chat_announcements/{targetId}": {
+      "schema": { "$ref": "#/entities/ChatAnnouncement" },
+      "description": "Admin-pinned announcement frames for general chat."
+    },
+    "/chat_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/ChatMeta" },
+      "description": "General chat rolling retention metadata."
+    },
+    "/chat_groups/{groupId}": {
+      "schema": { "$ref": "#/entities/ChatGroup" },
+      "description": "Supporter chat groups linked to a favorite team."
+    },
+    "/chat_groups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/ChatGroupMember" },
+      "description": "Active and kicked member records for each chat group."
+    },
+    "/chat_groups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private group chat messages accessible strictly to active group members and admin."
+    },
+    "/chat_invitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/ChatGroupInvitation" },
+      "description": "Weekly favorite-team and direct user invitations to supporter chat groups."
+    },
+    "/chat_invite_responses/{respId}": {
+      "schema": { "$ref": "#/entities/ChatInviteResponse" },
+      "description": "User-isolated accept/decline preferences preventing duplicate group invitations."
+    },
+    "/chat_user_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/ChatUserAlert" },
+      "description": "User-isolated alerts for group inactivity deletion and founder transfer offers."
+    },
+    "/custom_roles/{roleId}": {
+      "schema": { "$ref": "#/entities/CustomRoleTemplate" },
+      "description": "Reusable RBAC role templates managed by Super Admin."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable admin/editor audit log entries."
+    },
+    "/catalog_snapshots/{snapId}": {
+      "schema": { "$ref": "#/entities/CatalogBackupSnapshot" },
+      "description": "Point-in-time catalog backup snapshots for rollback."
+    },
+    "/app_installs/{deviceId}": {
+      "schema": { "$ref": "#/entities/AppInstall" },
+      "description": "Registered and guest phone/PWA installations per device."
+    }
+  }
+}
